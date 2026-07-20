@@ -1,0 +1,117 @@
+---
+title: "Task2: Component Decisions"
+description: "Insight into Component decisions, and my task2 takehome answers."
+---
+
+## 1. **Enhanced v2 MDX files** with improved component usage
+Please see files in `/v2` in the connected git repository
+
+## 2. **Brief explanation** of your component choices:
+
+### Why you chose specific components for specific content
+
+In order to understand what components to use I began by understanding how Mintlify works, and I found the best way was the old fashioned way: reading docs.
+I started with the quickstart and worked my way down from there until I arrived at the components list. At this point, I had not deeply read the docs in the takehome,
+but this was on purpose. I wanted to have the tools at my disposal at the back of my mind as I learned about the state, intent, and structure of these pages. Rather than
+trying to recall entire pages as I learn new components.
+
+As my component horizon broadened, I paid close attention to how mintlify's own docs used components so I would have more than the explicit examples to refer to. Only then
+did I begin going deep into the takehome docs and identifying problems. This was useful immediately, as I started with `troubleshooting.mdx` and was able to use mintlify's
+own troubleshooting page as reference. However, I made some different choices to mintlify in this case. 
+
+I ideated through the lense of how users navigate and why they come to docs. Ironing down to a few patterns, I was able to establish a loose framework for operating.
+
+A user either:
+- Is looking for something specific (e.g. syntax or API specs)
+    - If so then key to them is being able to find things easily. So that means good table of contents (ToC hereon out),
+    good groupings, appropriate content coupling, Lack of noise
+    - This could look like lots of headings and subheadings in the ToC and crosslinks. 
+- Is lost and searching (e.g. troubleshooting)
+    - If so then key to them is being able to follow along, clarity, strong coupling, and also lack of noise
+    - This could look like Accordions to reduce noise, more broad and concise ToC, accessible options (e.g. code groups)
+- Is educating themselves (e.g. learning about offerings)
+    - If so then Key to them is primarily sensible grouping, broad ToC categories, and excellent flow.
+- or following a flow/instructions (e.g. getting started)
+    - If so then they need information to be organized well and out in the open, prioritizing ease of access over navigation.
+    - This could look like less collapsing components, and more Steps
+
+Furthermore, I saw patterns in components, they:
+- Improved content organization (e.g. Columns, the variety of groups)
+    - This could be by condensing presentation (e.g. Card groups, Accordions, Tabs) or
+    - Simply improving readabiltiy (e.g. Horizontal Card Groups, Steps, Updates ...etc)
+- Improved content impact (e.g. Cards, Callouts, tooltips...etc)
+
+Though these groups are not mutually exclusive (e.g. Tabs can condense and improve readability)
+
+Through this lens (and of course keenly reading the intended purposes of components in the Mintlify docs):
+
+- **Accordion** when a reader might scan several similar, independent items to find the one that's theirs (troubleshooting symptoms, FAQ questions, API endpoints in the reference page).
+- **Tabs** when a reader is picking the one option relevant to them and not the others (POS provider, pricing plan, programming language) — a "which one do I use" choice, not a "which one applies to me right now" scan.
+- **CardGroup** for short, parallel, browsable content someone is likely to skim as a set rather than hide behind a click (feature overviews, plan comparisons, link collections).
+- **Steps** reserved for genuine sequential processes with real content between steps — not applied to short checklists or simultaneous factors, which stayed as plain lists.
+
+I would prune obvious mistakes (e.g Single children of headers, Headers with nothing under it).
+
+I would consider the purpose of the user on the page along with what a component is for. For example, the getting started page requires good flow, so I didn't use accordions. 
+In contrast, the troubleshooting page is for those with a specific problem, so more text simply grows the haystack as it were. As such, I used sensible groupings and an abundance
+of accordions.
+
+Considering how the ToC should look like was a useful lens to organize the page itself. For example, noticing that there's no point in subheaders that are more specific than what the user will
+ever be looking for since they will click on its parent anyhow. 
+
+I used tabs not only to show distinct options but for their useful ability for contrast (e.g. in comparing the star ratings of integrations).
+
+I used steps when each step had many parts and I wanted to maintain visual continuity between steps, or when I wanted to draw attention to the steps: either for their importance or simply to contrast
+better with surrounding portions and improve readability.
+
+Conversely, I preferred regular numbered lists for things like the bodies of accordions, to avoid clutter.
+
+I ensured that any codeblock (that wasn't just a config) be a Code Group, so as to improve comprehension for beginners or less experience folks. I remember when I was in school how I would get confused
+when examples were in syntax I was unfamiliar with.
+
+Cohesiveness and effective content coupling was key in the page organization and deciding when to move things, and when to cut them (e.g. I move the promotions to the top of the page to bring attention).
+
+I even avoided some Components that seemed a perfect fit because they couldn't be used to their potential given content constraints. E.g. I couldn't use Response Examples in the API page because
+there were too many examples, each of which needed to be compressed in an accordion in order to get the API field formatting they deserve, which broke the "stickyness". It also obscured the ToC which is
+a key tool for desktop users. 
+
+I tried to consider users of different screen sizes, knowing that devs (and non-devs) often snap windows together. This informed many of my choices of Horizontal Cards when the Card had code blocks to
+avoid needing to scroll horizontally.
+
+### How your enhancements improve the user experience
+
+In every page there is no extra clutter and all content is portrayed in a manner that is ideal for it's likely user, and page purpose. I believe this combination has made all pages easier to navigate, and comprehend.
+
+In most every page I was able to cut the amount of ToC items by at least half, if not more, which means it is at least 2x easier to find what you need in the ToC. A change that corresponds strongly to the decrease in clutter in the
+page as a whole.
+
+I believe my response to the previous section also illustrates the ways in which each choice of my enhanced user experience. Please consider to it as part of the answer to this portion too.
+
+The most measurable improvement is table-of-contents density. Across the v2 pages, I was able to cut ToC items by roughly half or more almost everywhere, simply by collapsing repeated short sections into a component
+ instead of giving each its own heading. `troubleshooting.mdx` is the clearest case: it went from ~25 headings down to about 5, using the same flat-Accordion pattern Mintlify uses on its own troubleshooting page. 
+ For a user in "lost and searching" mode, that's the difference between scrolling past a dozen nested category headers and scanning a short list of symptom titles to find their own problem in a few seconds.
+ 
+The persona framework above shows up concretely in a few other spots too:
+ 
+- POS integration steps (Square, Toast, Clover) are Tabs, not a single scrolling list — someone using Square never has to scroll past Toast's and Clover's setup instructions to reach their own. 
+That's the "picking the one relevant to them, not scanning several" case from my framework, applied directly.
+- In `getting-started.mdx`, I used Steps specifically where a process had real complexity between actions (multi-part configuration, things worth pausing on), and left short, 
+simple sequences as plain numbered lists. A user in "following a flow" mode gets visual weight exactly where the process actually needs it, instead of every list looking equally important.
+- CodeGroups on SDK examples mean a Python developer reading an API guide sees Python first, not a JavaScript example they have to mentally translate before they can use it — directly aimed at 
+someone in "looking for something specific" mode who wants their own syntax, not an example that happens to be nearest at hand.
+None of this is about adding more to the page — in most cases the same content takes up less visual space and fewer clicks-to-relevant-content than before, which was the actual
+ goal: not "does the page look nicer," but "does a specific kind of user get to the specific thing they need faster."
+
+
+### Any custom styling decisions and their rationale
+
+For the Changelog, I noticed that having tags introduces a filter which was very cool, however that and a ToC of each release seemed to be mutually exclusive. I tried to
+build a custom filter with html and css but syncing the separate ToC panel to match the filter state was not possible, because the ToC is generated independently and doesn't share any state with the main content, no matter how you style things.
+I could not do so without a very deep dive, at which point I realized the scope was creeping. 
+
+I realized that a low-hanging fruit was representing some numbered lists/bullets as checklists. This is useful because in some places the author of the pages seems to want
+the user to pause and "check their bearings" before proceeding (i.e. prereqs in "getting started", as well as the list of info to collect before contacting customer support).
+This choice enforced the notion that this is someplace in the docs to stop and complete a list of tasks. A benefit to team and user.
+
+I considered adding more images and custom styling to boost the aesthetic and brand of "Salsa" but ran out of time.
+

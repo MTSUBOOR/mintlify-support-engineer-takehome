@@ -1,0 +1,99 @@
+---
+title: "Task1: Navigation Decisions"
+description: "Insight into Navigations decisions, and my task1 takehome answers."
+---
+
+## 1. Updated `docs.json` with your new navigation structure
+
+Please see `docs.json` in the connected git repository
+
+## 2. Brief explanation of:
+   ### Your decision-making process
+
+After understanding the requirements and criteria for success, I went on to consider how to accomodate for the different personas,
+and how they would navigate the content. Since the version and language of users is more of a filter than useful information 
+about how they'll use the docs, I decided to use them as partitions. Then I'd present the relevant documents organized through a utility pov, 
+considering what pages are relevant for that filter and how to best organize them.
+
+To ascertain this I spent time reading over the docs pages and studying how mintlify does its own docs navigation, rather than inferring from
+filenames and generic conventions I'd encountered. Within Mintlify's current docs I also referred to specific pages on internationalization, 
+in order to educate myself on their standards. Weighing these with possible types of personas (New Customers, Eng, PM, Business, Support...etc), I decided to 
+further sub-group pages in a way to more easily guide users to files relevant to them.
+
+In doing so I made one key error where, in search of better understanding internationalization I wound up here: mintlify.wiki/nuxt-content/docus/concepts/internationalization
+and began considering this as a reference for scaling with language growth and for navigation structure. As my curiosity led me deeper into the actual Mintlify docs
+I realized this was about another product entirely and strove to check for context a bit better than just immediate value.
+
+In essence, my process was to empathize with users and use Mintlify's example as a guide to output a navigation structure.
+
+### Key user experience improvements
+
+**Journey-based grouping.** Pages are organized by why someone opened the docs, not by content type:
+- **Get Started** — evaluating the product (`index`, `getting-started`, `pricing`)
+- **Product Guides** — using a feature (`integrations`, `analytics`, `quality`, `inventory`, `advanced-usage`)
+- **API Reference** — integrating programmatically (`api-reference`)
+- **Support** — something's wrong or changed (`troubleshooting`, `changelog`)
+This mirrors Mintlify's own documentation, which separates Guides from API Reference for the same reason: a developer looking up an endpoint and someone reading feature explanations are in different mental modes and shouldn't have to scroll past one to reach the other.
+ 
+**Native version and language switching.** Rather than duplicating menu trees or building custom tab logic, the site uses Mintlify's built-in `languages` and `versions` navigation containers. This gives visitors standard, discoverable dropdown switching instead of parallel, hand-maintained navigation structures.
+ 
+**Language nested outside version, not the other way around.** Mintlify's navigation schema is recursive and technically supports either order. I nested `versions` inside `languages` because:
+1. Language is the more stable axis per visitor — it doesn't change mid-session, while version is something a user might toggle within one sitting.
+2. It matches arrival order — a visitor's language is effectively fixed before they've decided which version they need.
+3. It makes English/French parity easier to verify at a glance, since the two languages sit in clearly separated top-level blocks rather than interleaved inside each version.
+
+
+   ### Any trade-offs you considered
+
+I considered how grouping pages would impact scalability. While it is intuitive now, if needs change, then would this mean needing to re structure docs from the ground up? 
+I decided ultimately that the groups are tied to personas, version, and product usage, all of which are unlikely to change enough within the life of a version to be an impediment.
+
+I considered removing the many "V2.0" from titles, headers, and nav-titles, since the selection of V2.0 makes all of that implied. However, that felt like it bordered on content changes
+so I let it be.
+
+I considered language expansion too and whether I ought to build around partial rollouts for language, given the Mintlify's own docs recognize the pattern, however decided against it
+as I deemed it out of the scope (as we have full translations), and still an easily extendable option in the future with the current approach.
+
+   ### How your structure scales for future growth
+
+I've touched on this a tad earlier, however I considered future growth by articulating the avenues of that growth and contrasting them with the pillars of our structure and their foundations.
+
+
+- **New API version** (e.g., v3): one new entry in the `versions` array. Existing v1/v2 groups are untouched.
+- **New languages**: one new entry in the `languages` array, using the same four-group shape as English/French. No restructuring of existing content.
+- **New product feature**: one new page reference inside Product Guides. The group's purpose doesn't change, just its contents.
+Because English and French are structurally parallel (same group names translated, same page count per version), a missing translation is easy to spot as a gap in the parallel structure rather than requiring a page-by-page audit.
+ 
+The page groupings are not generally tied to language, but moreso to user behaviour (which is linked to the product offering and user base), which is less likely to change. Another consideration is changes in product, however as 
+these can be constituted as new versions, it is fully extensible to simply add on a new structure for new versions or to accommodate for fundamental language misalignments (e.g. non-existing one-to-one concepts). Fully extensible, and scalable.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+

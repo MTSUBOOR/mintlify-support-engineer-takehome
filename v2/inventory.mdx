@@ -13,66 +13,88 @@ Our v2.0 inventory management system uses artificial intelligence and IoT sensor
 
 ## Key Features
 
-### AI-Powered Tracking
+<CardGroup cols={1}>
+  <Card title="AI-Powered Tracking" icon="chart-line" horizontal>
+    Monitor your ingredient levels with intelligent predictions:
+    - **Predictive stock levels**: AI forecasts when you'll run out
+    - **Automated reordering**: Smart ordering based on usage patterns
+    - **Usage predictions**: Machine learning predicts ingredient needs
+    - **Anomaly detection**: AI identifies unusual consumption patterns
 
-Monitor your ingredient levels with intelligent predictions:
+    <CodeGroup>
 
-- **Predictive stock levels**: AI forecasts when you'll run out
-- **Automated reordering**: Smart ordering based on usage patterns
-- **Usage predictions**: Machine learning predicts ingredient needs
-- **Anomaly detection**: AI identifies unusual consumption patterns
+    ```javascript Node.js
+    // Get AI inventory predictions
+    const predictions = await salsa.ai.inventory.predict({
+      location: "kitchen_1",
+      horizon_days: 7
+    });
 
-```javascript
-// Example: Get AI inventory predictions
-const predictions = await salsa.ai.inventory.predict({
-  location: "kitchen_1",
-  horizon_days: 7
-});
+    console.log(`Predicted reorder date: ${predictions.reorder_date}`);
+    ```
 
-console.log(`Predicted reorder date: ${predictions.reorder_date}`);
-```
+    ```python Python
+    # Get AI inventory predictions
+    predictions = salsa.ai.inventory.predict(
+        location="kitchen_1",
+        horizon_days=7
+    )
 
-### IoT Sensor Integration
+    print(f"Predicted reorder date: {predictions.reorder_date}")
+    ```
 
-Real-time monitoring with connected sensors:
+    ```java Java
+    // Get AI inventory predictions
+    Predictions predictions = salsa.ai().inventory().predict(
+        PredictRequest.builder()
+            .location("kitchen_1")
+            .horizonDays(7)
+            .build()
+    );
 
-- **RFID tracking**: Automatic ingredient scanning
-- **Temperature sensors**: Monitor refrigeration conditions
-- **Weight sensors**: Real-time stock level tracking
-- **Freshness sensors**: Chemical sensors detect spoilage
+    System.out.println("Predicted reorder date: " + predictions.getReorderDate());
+    ```
 
-### Smart Waste Prevention
-
-AI-driven waste reduction:
-
-- Predicts optimal order quantities
-- Suggests recipes to use near-expiry ingredients
-- Identifies waste patterns and root causes
-- Reduces waste by up to 60% compared to v1.0
+    </CodeGroup>
+  </Card>
+  <Card title="IoT Sensor Integration" icon="satellite-dish" horizontal>
+    Real-time monitoring with connected sensors:
+    - **RFID tracking**: Automatic ingredient scanning
+    - **Temperature sensors**: Monitor refrigeration conditions
+    - **Weight sensors**: Real-time stock level tracking
+    - **Freshness sensors**: Chemical sensors detect spoilage
+  </Card>
+  <Card title="Smart Waste Prevention" icon="leaf" horizontal>
+    AI-driven waste reduction:
+    - Predicts optimal order quantities
+    - Suggests recipes to use near-expiry ingredients
+    - Identifies waste patterns and root causes
+    - Reduces waste by up to 60% compared to v1.0
+  </Card>
+</CardGroup>
 
 ## Stock Management
 
-### AI-Powered Low Stock Alerts
+<CardGroup cols={2}>
+  <Card title="AI-Powered Low Stock Alerts" icon="bell">
+    Intelligent alerts that learn from your patterns:
+    - Predictive alerts before you run out
+    - Seasonal adjustment recommendations
+    - Event-based usage predictions
+    - Supplier lead time optimization
+  </Card>
+  <Card title="Automated Supplier Integration" icon="truck">
+    Seamless ordering with AI optimization:
+    - Automatic purchase order generation
+    - Price comparison across suppliers
+    - Quality-based supplier recommendations
+    - Delivery schedule optimization
+  </Card>
+</CardGroup>
 
-Intelligent alerts that learn from your patterns:
-
-- Predictive alerts before you run out
-- Seasonal adjustment recommendations
-- Event-based usage predictions
-- Supplier lead time optimization
-
-> **Note:**
-**New in v2.0**: AI learns your usage patterns and automatically adjusts alert thresholds based on historical data and upcoming events.
-
-
-### Automated Supplier Integration
-
-Seamless ordering with AI optimization:
-
-- Automatic purchase order generation
-- Price comparison across suppliers
-- Quality-based supplier recommendations
-- Delivery schedule optimization
+<Note>
+  **New in v2.0**: AI learns your usage patterns and automatically adjusts alert thresholds based on historical data and upcoming events.
+</Note>
 
 ## IoT Dashboard
 
@@ -85,42 +107,68 @@ Real-time sensor monitoring:
 
 ## AI Insights
 
-### Usage Pattern Analysis
+<CardGroup cols={1}>
+  <Card title="Usage Pattern Analysis" icon="magnifying-glass-chart" horizontal>
+    AI identifies trends and patterns:
+    - Peak usage times by day/season
+    - Recipe popularity trends
+    - Waste hotspots
+    - Cost optimization opportunities
+  </Card>
+  <Card title="Predictive Ordering" icon="cart-shopping" horizontal>
+    Let AI handle your ordering:
 
-AI identifies trends and patterns:
+    <CodeGroup>
 
-- Peak usage times by day/season
-- Recipe popularity trends
-- Waste hotspots
-- Cost optimization opportunities
+    ```javascript Node.js
+    // Enable AI auto-ordering
+    const autoOrder = await salsa.ai.inventory.enableAutoOrder({
+      location: "kitchen_1",
+      max_order_value: 5000,
+      approval_required_over: 1000,
+      preferred_suppliers: ["sysco", "us_foods"]
+    });
+    ```
 
-### Predictive Ordering
+    ```python Python
+    # Enable AI auto-ordering
+    auto_order = salsa.ai.inventory.enable_auto_order(
+        location="kitchen_1",
+        max_order_value=5000,
+        approval_required_over=1000,
+        preferred_suppliers=["sysco", "us_foods"]
+    )
+    ```
 
-Let AI handle your ordering:
+    ```java Java
+    // Enable AI auto-ordering
+    AutoOrder autoOrder = salsa.ai().inventory().enableAutoOrder(
+        AutoOrderRequest.builder()
+            .location("kitchen_1")
+            .maxOrderValue(5000)
+            .approvalRequiredOver(1000)
+            .preferredSuppliers(List.of("sysco", "us_foods"))
+            .build()
+    );
+    ```
 
-```javascript
-// Example: Enable AI auto-ordering
-const autoOrder = await salsa.ai.inventory.enableAutoOrder({
-  location: "kitchen_1",
-  max_order_value: 5000,
-  approval_required_over: 1000,
-  preferred_suppliers: ["sysco", "us_foods"]
-});
-```
+    </CodeGroup>
+  </Card>
+</CardGroup>
 
 ## Getting Started
 
-
-1. **Connect IoT Sensors**
-   Install RFID tags and temperature sensors in your storage areas.
-
-2. **Enable AI Features**
-   Activate AI predictions and import 90 days of historical data.
-
-3. **Configure Auto-Ordering**
-   Set up automated ordering rules and supplier preferences.
-
-4. **Monitor & Optimize**
-   Let AI learn from your patterns and optimize over time.
-
-
+<Steps>
+  <Step title="Connect IoT Sensors">
+    Install RFID tags and temperature sensors in your storage areas.
+  </Step>
+  <Step title="Enable AI Features">
+    Activate AI predictions and import 90 days of historical data.
+  </Step>
+  <Step title="Configure Auto-Ordering">
+    Set up automated ordering rules and supplier preferences.
+  </Step>
+  <Step title="Monitor & Optimize">
+    Let AI learn from your patterns and optimize over time.
+  </Step>
+</Steps>

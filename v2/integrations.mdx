@@ -9,461 +9,501 @@ Salsa as a Service v2.0 seamlessly connects with your existing restaurant techno
 
 ## Integration Categories
 
-
-**[Point of Sale (POS)](#pos-systems)**  
-Connect with major POS platforms for real-time sales and inventory sync.
-
-**[Supply Chain](#supply-chain)**  
-Integrate with food distributors and suppliers for automated ordering.
-
-**[Kitchen Management](#kitchen-systems)**  
-Sync with KDS, recipe management, and kitchen automation systems.
-
-**[Enterprise Systems](#enterprise)**  
-Connect with ERP, accounting, and business intelligence platforms.
-
-**[Communication](#communication)**  
-Integrate with Slack, Teams, SMS, and other communication tools.
-
-**[IoT & Hardware](#iot-hardware)**  
-Connect sensors, scales, and smart kitchen equipment.
-
-
+<CardGroup cols={3}>
+  <Card title="Point of Sale (POS)" icon="cash-register" href="#point-of-sale-systems">
+    Connect with major POS platforms for real-time sales and inventory sync.
+  </Card>
+  <Card title="Supply Chain" icon="truck" href="#supply-chain-&-distributors">
+    Integrate with food distributors and suppliers for automated ordering.
+  </Card>
+  <Card title="Enterprise Systems" icon="building" href="#enterprise-systems-erp">
+    Connect with ERP, accounting, and business intelligence platforms.
+  </Card>
+  <Card title="Communication" icon="comments" href="#communication-&-notifications">
+    Integrate with Slack, Teams, SMS, and other communication tools.
+  </Card>
+  <Card title="Business Intelligence" icon="chart-line" href="#business-intelligence-&-analytics">
+    Connect Tableau, Power BI, Looker, and other analytics platforms.
+  </Card>
+  <Card title="Custom Integrations" icon="code" href="#custom-integrations">
+    Build your own integration with our REST API, GraphQL API, or webhooks.
+  </Card>
+</CardGroup>
 
 ## Point of Sale Systems
 
-### Popular POS Integrations
+Popular POS integrations:
 
-#### Square
+<Tabs>
+  <Tab title="Square">
+    **Integration Level**: ⭐⭐⭐⭐⭐ Native
 
-**Integration Level**: ⭐⭐⭐⭐⭐ Native
+    **Features:**
+    - Real-time sales sync (< 5 second delay)
+    - Bidirectional inventory updates
+    - Automatic menu mapping with AI
+    - Multi-location support
+    - Payment reconciliation
 
-**Features:**
-- Real-time sales sync (< 5 second delay)
-- Bidirectional inventory updates
-- Automatic menu mapping with AI
-- Multi-location support
-- Payment reconciliation
+    **Setup Time**: 5 minutes
 
-**Setup Time**: 5 minutes
+    **API Version**: Square v2 API
 
-**API Version**: Square v2 API
+    ```bash
+    # Quick setup via CLI
+    salsa integrations add square \
+      --oauth \
+      --locations all \
+      --sync realtime
+    ```
+  </Tab>
+  <Tab title="Toast">
+    **Integration Level**: ⭐⭐⭐⭐⭐ Native
 
-```bash
-# Quick setup via CLI
-salsa integrations add square \
-  --oauth \
-  --locations all \
-  --sync realtime
-```
+    **Features:**
+    - Real-time menu and inventory sync
+    - Complex menu structure support (modifiers, combos)
+    - Multi-location restaurant groups
+    - Labor integration
+    - Gift card and loyalty program sync
 
-#### Toast
+    **Setup Time**: 10 minutes
 
-**Integration Level**: ⭐⭐⭐⭐⭐ Native
+    **API Version**: Toast API v2
 
-**Features:**
-- Real-time menu and inventory sync
-- Complex menu structure support (modifiers, combos)
-- Multi-location restaurant groups
-- Labor integration
-- Gift card and loyalty program sync
+    <CodeGroup>
 
-**Setup Time**: 10 minutes
+    ```javascript Node.js
+    // Setup via SDK
+    const salsa = new SalsaClient(apiKey);
 
-**API Version**: Toast API v2
+    await salsa.integrations.connect({
+      provider: 'toast',
+      credentials: {
+        clientId: process.env.TOAST_CLIENT_ID,
+        clientSecret: process.env.TOAST_CLIENT_SECRET,
+        restaurantGuid: process.env.TOAST_RESTAURANT_GUID
+      },
+      options: {
+        syncInterval: '5m',
+        includeLabor: true,
+        menuMapping: 'auto'
+      }
+    });
+    ```
 
-```javascript
-// Setup via SDK
-const salsa = new SalsaClient(apiKey);
+    ```python Python
+    # Setup via SDK
+    import os
+    from salsa_sdk import SalsaClient
 
-await salsa.integrations.connect({
-  provider: 'toast',
-  credentials: {
-    clientId: process.env.TOAST_CLIENT_ID,
-    clientSecret: process.env.TOAST_CLIENT_SECRET,
-    restaurantGuid: process.env.TOAST_RESTAURANT_GUID
-  },
-  options: {
-    syncInterval: '5m',
-    includeLabor: true,
-    menuMapping: 'auto'
-  }
-});
-```
+    salsa = SalsaClient(api_key)
 
-#### Clover
+    salsa.integrations.connect(
+        provider="toast",
+        credentials={
+            "client_id": os.environ["TOAST_CLIENT_ID"],
+            "client_secret": os.environ["TOAST_CLIENT_SECRET"],
+            "restaurant_guid": os.environ["TOAST_RESTAURANT_GUID"]
+        },
+        options={
+            "sync_interval": "5m",
+            "include_labor": True,
+            "menu_mapping": "auto"
+        }
+    )
+    ```
 
-**Integration Level**: ⭐⭐⭐⭐⭐ Native
+    ```java Java
+    // Setup via SDK
+    SalsaClient salsa = new SalsaClient(apiKey);
 
-**Features:**
-- Clover App Market integration
-- Real-time inventory sync
-- Order management
-- Customer data sync
-- Reporting integration
+    salsa.integrations().connect(
+        ConnectRequest.builder()
+            .provider("toast")
+            .credentials(Credentials.builder()
+                .clientId(System.getenv("TOAST_CLIENT_ID"))
+                .clientSecret(System.getenv("TOAST_CLIENT_SECRET"))
+                .restaurantGuid(System.getenv("TOAST_RESTAURANT_GUID"))
+                .build())
+            .options(ConnectOptions.builder()
+                .syncInterval("5m")
+                .includeLabor(true)
+                .menuMapping("auto")
+                .build())
+            .build()
+    );
+    ```
 
-**Setup Time**: 5 minutes
+    </CodeGroup>
+  </Tab>
+  <Tab title="Clover">
+    **Integration Level**: ⭐⭐⭐⭐⭐ Native
 
-**Installation**: Available in Clover App Market. Search for "Salsa as a Service v2.0" in your Clover dashboard.
+    **Features:**
+    - Clover App Market integration
+    - Real-time inventory sync
+    - Order management
+    - Customer data sync
+    - Reporting integration
 
-#### Lightspeed
+    **Setup Time**: 5 minutes
 
-**Integration Level**: ⭐⭐⭐⭐ Certified Partner
+    **Installation**: Available in Clover App Market. Search for "Salsa as a Service v2.0" in your Clover dashboard.
+  </Tab>
+  <Tab title="Lightspeed">
+    **Integration Level**: ⭐⭐⭐⭐ Certified Partner
 
-**Features:**
-- Menu and inventory sync
-- Sales reporting integration
-- Multi-location support
-- Customer data integration
+    **Features:**
+    - Menu and inventory sync
+    - Sales reporting integration
+    - Multi-location support
+    - Customer data integration
 
-**Setup Time**: 15 minutes
+    **Setup Time**: 15 minutes
 
-**Compatibility**: Lightspeed Restaurant (formerly Upserve)
+    **Compatibility**: Lightspeed Restaurant (formerly Upserve)
+  </Tab>
+  <Tab title="TouchBistro">
+    **Integration Level**: ⭐⭐⭐⭐ Certified Partner
 
-#### TouchBistro
+    **Features:**
+    - Menu and inventory sync
+    - Tableside ordering integration
+    - Multi-location support
+    - Reservation integration
 
-**Integration Level**: ⭐⭐⭐⭐ Certified Partner
+    **Setup Time**: 15 minutes
+  </Tab>
+  <Tab title="Revel">
+    **Integration Level**: ⭐⭐⭐⭐ Certified Partner
 
-**Features:**
-- Menu and inventory sync
-- Tableside ordering integration
-- Multi-location support
-- Reservation integration
+    **Features:**
+    - Enterprise-grade integration
+    - Multi-location support
+    - Advanced reporting
+    - Inventory management sync
 
-**Setup Time**: 15 minutes
-
-#### Revel
-
-**Integration Level**: ⭐⭐⭐⭐ Certified Partner
-
-**Features:**
-- Enterprise-grade integration
-- Multi-location support
-- Advanced reporting
-- Inventory management sync
-
-**Setup Time**: 20 minutes
-
-
-
-### Enterprise POS Systems
-
-For large restaurant chains and enterprises:
-
-
-
+    **Setup Time**: 20 minutes
+  </Tab>
+</Tabs>
 
 ## Supply Chain & Distributors
 
 Automate ingredient ordering with direct distributor integrations:
 
-#### Sysco
+<Tabs>
+  <Tab title="Sysco">
+    **Integration Level**: ⭐⭐⭐⭐⭐ Native
 
-**Integration Level**: ⭐⭐⭐⭐⭐ Native
+    **Features:**
+    - Automated ordering based on AI forecasts
+    - Real-time inventory availability
+    - Pricing and catalog updates
+    - Order tracking and delivery notifications
+    - Invoice reconciliation
 
-**Features:**
-- Automated ordering based on AI forecasts
-- Real-time inventory availability
-- Pricing and catalog updates
-- Order tracking and delivery notifications
-- Invoice reconciliation
+    **Benefits:**
+    - 40% reduction in ordering time
+    - Optimal order quantities based on forecast
+    - Automatic price comparison
+    - Reduced stockouts by 60%
 
-**Benefits:**
-- 40% reduction in ordering time
-- Optimal order quantities based on forecast
-- Automatic price comparison
-- Reduced stockouts by 60%
+    <CodeGroup>
 
-```python
-# Example: Automated Sysco ordering
-from salsa_sdk import SalsaClient
+    ```python Python
+    # Automated Sysco ordering
+    from salsa_sdk import SalsaClient
 
-client = SalsaClient(api_key="your_key")
+    client = SalsaClient(api_key="your_key")
 
-# Configure auto-ordering
-sysco_config = client.suppliers.configure("sysco", {
-    "account_number": "123456789",
-    "delivery_window": "tue-thu",
-    "auto_order": True,
-    "approval_threshold": 500,  # Auto-approve under $500
-    "preferred_items": True  # Use cost-effective alternatives
-})
+    # Configure auto-ordering
+    sysco_config = client.suppliers.configure("sysco", {
+        "account_number": "123456789",
+        "delivery_window": "tue-thu",
+        "auto_order": True,
+        "approval_threshold": 500,  # Auto-approve under $500
+        "preferred_items": True  # Use cost-effective alternatives
+    })
 
-# AI will automatically place orders based on forecasts
-```
+    # AI will automatically place orders based on forecasts
+    ```
 
-#### US Foods
+    ```javascript Node.js
+    // Automated Sysco ordering
+    import { SalsaClient } from "@salsa/sdk";
 
-**Integration Level**: ⭐⭐⭐⭐⭐ Native
+    const client = new SalsaClient({ apiKey: "your_key" });
 
-**Features:**
-- Direct ordering through US Foods Connect
-- Product catalog integration
-- Pricing and availability
-- Delivery scheduling
-- Digital invoicing
+    // Configure auto-ordering
+    const syscoConfig = await client.suppliers.configure("sysco", {
+      accountNumber: "123456789",
+      deliveryWindow: "tue-thu",
+      autoOrder: true,
+      approvalThreshold: 500, // Auto-approve under $500
+      preferredItems: true // Use cost-effective alternatives
+    });
 
-**Setup**: Link your US Foods account in Settings > Integrations
+    // AI will automatically place orders based on forecasts
+    ```
 
-#### Performance Food Group
+    ```java Java
+    // Automated Sysco ordering
+    SalsaClient client = new SalsaClient("your_key");
 
-**Integration Level**: ⭐⭐⭐⭐ Certified Partner
+    // Configure auto-ordering
+    SupplierConfig syscoConfig = client.suppliers().configure("sysco",
+        SupplierOptions.builder()
+            .accountNumber("123456789")
+            .deliveryWindow("tue-thu")
+            .autoOrder(true)
+            .approvalThreshold(500) // Auto-approve under $500
+            .preferredItems(true) // Use cost-effective alternatives
+            .build()
+    );
 
-**Features:**
-- PFG ordering system integration
-- Multi-brand support (PFG Customized, Performance Foodservice)
-- Real-time inventory checking
-- Order history and analytics
+    // AI will automatically place orders based on forecasts
+    ```
 
-**Brands**: Performance Foodservice, Vistar, Roma, Reinhart
+    </CodeGroup>
+  </Tab>
+  <Tab title="US Foods">
+    **Integration Level**: ⭐⭐⭐⭐⭐ Native
 
-#### Gordon Food Service
+    **Features:**
+    - Direct ordering through US Foods Connect
+    - Product catalog integration
+    - Pricing and availability
+    - Delivery scheduling
+    - Digital invoicing
 
-**Integration Level**: ⭐⭐⭐⭐ Certified Partner
+    **Setup**: Link your US Foods account in Settings > Integrations
+  </Tab>
+  <Tab title="Performance Food Group">
+    **Integration Level**: ⭐⭐⭐⭐ Certified Partner
 
-**Features:**
-- GFS Direct ordering
-- Product information and specs
-- Delivery management
-- Price updates
+    **Features:**
+    - PFG ordering system integration
+    - Multi-brand support (PFG Customized, Performance Foodservice)
+    - Real-time inventory checking
+    - Order history and analytics
 
-**Regions**: US and Canada
+    **Brands**: Performance Foodservice, Vistar, Roma, Reinhart
+  </Tab>
+  <Tab title="Gordon Food Service">
+    **Integration Level**: ⭐⭐⭐⭐ Certified Partner
 
-#### Local Suppliers
+    **Features:**
+    - GFS Direct ordering
+    - Product information and specs
+    - Delivery management
+    - Price updates
 
-**Integration Level**: ⭐⭐⭐ Custom
+    **Regions**: US and Canada
+  </Tab>
+  <Tab title="Local Suppliers">
+    **Integration Level**: ⭐⭐⭐ Custom
 
-**Features:**
-- Custom supplier integration via API
-- Email-based ordering
-- Manual order creation with templates
-- CSV import/export
+    **Features:**
+    - Custom supplier integration via API
+    - Email-based ordering
+    - Manual order creation with templates
+    - CSV import/export
 
-**Setup**: Contact our integration team for custom supplier connections
+    **Setup**: Contact our integration team for custom supplier connections
+  </Tab>
+</Tabs>
 
-
-
-## Kitchen Management Systems
-
-
-
-
-## Enterprise Systems
-
-### ERP Integration
+## Enterprise Systems (ERP)
 
 Connect with enterprise resource planning systems:
 
-#### SAP
+<Tabs>
+  <Tab title="SAP">
+    **SAP Products Supported:**
+    - SAP Business One
+    - SAP S/4HANA
+    - SAP ECC
 
-**SAP Products Supported:**
-- SAP Business One
-- SAP S/4HANA
-- SAP ECC
+    **Integration Points:**
+    - Materials management (MM)
+    - Financial accounting (FI)
+    - Controlling (CO)
+    - Production planning (PP)
 
-**Integration Points:**
-- Materials management (MM)
-- Financial accounting (FI)
-- Controlling (CO)
-- Production planning (PP)
+    **Data Flow:**
 
-**Data Flow:**
-```
-Salsa → SAP: Purchase orders, inventory movements, production data
-SAP → Salsa: Master data, cost centers, GL accounts, suppliers
-```
+    ```mermaid
+    flowchart LR
+        Salsa[Salsa as a Service] -->|"Purchase orders, inventory movements, production data"| SAP[SAP]
+        SAP -->|"Master data, cost centers, GL accounts, suppliers"| Salsa
+    ```
 
-**Setup**: Enterprise customers receive dedicated SAP integration support
+    **Setup**: Enterprise customers receive dedicated SAP integration support
+  </Tab>
+  <Tab title="Oracle">
+    **Oracle Products Supported:**
+    - Oracle E-Business Suite
+    - Oracle Cloud ERP
+    - Oracle NetSuite
 
-#### Oracle
+    **Integration Points:**
+    - Supply chain management
+    - Financial management
+    - Procurement
+    - Inventory management
 
-**Oracle Products Supported:**
-- Oracle E-Business Suite
-- Oracle Cloud ERP
-- Oracle NetSuite
+    **API**: REST and SOAP APIs supported
+  </Tab>
+  <Tab title="Microsoft Dynamics">
+    **Dynamics Products Supported:**
+    - Dynamics 365 Finance
+    - Dynamics 365 Supply Chain Management
+    - Dynamics 365 Business Central
 
-**Integration Points:**
-- Supply chain management
-- Financial management
-- Procurement
-- Inventory management
-
-**API**: REST and SOAP APIs supported
-
-#### Microsoft Dynamics
-
-**Dynamics Products Supported:**
-- Dynamics 365 Finance
-- Dynamics 365 Supply Chain Management
-- Dynamics 365 Business Central
-
-**Integration**: Native Azure AD integration with SSO support
-
-
-
-### Accounting Software
-
-
-
+    **Integration**: Native Azure AD integration with SSO support
+  </Tab>
+</Tabs>
 
 ## Communication & Notifications
 
 ### Team Communication
 
-#### Slack
+<Tabs>
+  <Tab title="Slack">
+    **Features:**
+    - Real-time alerts and notifications
+    - Production updates
+    - Quality alerts
+    - Inventory warnings
+    - Custom channel routing
 
-**Features:**
-- Real-time alerts and notifications
-- Production updates
-- Quality alerts
-- Inventory warnings
-- Custom channel routing
+    **Bot Commands:**
+    ```
+    /salsa forecast          # View today's forecast
+    /salsa inventory [item]  # Check stock levels
+    /salsa production        # Current production status
+    /salsa quality           # Recent quality scores
+    ```
 
-**Bot Commands:**
-```
-/salsa forecast          # View today's forecast
-/salsa inventory [item]  # Check stock levels
-/salsa production        # Current production status
-/salsa quality           # Recent quality scores
-```
+    **Setup**: Add the Salsa bot from Slack App Directory
+  </Tab>
+  <Tab title="Microsoft Teams">
+    **Features:**
+    - Teams channel integration
+    - Adaptive cards for rich notifications
+    - Bot commands and interactions
+    - File sharing (reports, exports)
 
-**Setup**: Add the Salsa bot from Slack App Directory
+    **Integration**: Available in Microsoft Teams App Store
+  </Tab>
+  <Tab title="SMS & Voice">
+    **Providers:**
+    - Twilio
+    - AWS SNS
+    - Custom SMS gateway
 
-#### Microsoft Teams
+    **Use Cases:**
+    - Critical alerts (temperature violations)
+    - Delivery notifications
+    - Approval requests
+    - Emergency notifications
 
-**Features:**
-- Teams channel integration
-- Adaptive cards for rich notifications
-- Bot commands and interactions
-- File sharing (reports, exports)
-
-**Integration**: Available in Microsoft Teams App Store
-
-#### SMS & Voice
-
-**Providers:**
-- Twilio
-- AWS SNS
-- Custom SMS gateway
-
-**Use Cases:**
-- Critical alerts (temperature violations)
-- Delivery notifications
-- Approval requests
-- Emergency notifications
-
-**Setup**: Configure in Settings > Notifications > SMS
-
-
-
-## IoT & Hardware Integration
-
-### Certified Hardware Partners
-
-
-
+    **Setup**: Configure in Settings > Notifications > SMS
+  </Tab>
+</Tabs>
 
 ## Business Intelligence & Analytics
 
-#### Tableau
+<Tabs>
+  <Tab title="Tableau">
+    **Integration Type:** Native Connector
 
-**Integration Type:** Native Connector
+    **Features:**
+    - Direct connection to Salsa data warehouse
+    - Pre-built dashboard templates
+    - Real-time data refresh
+    - Custom metrics and dimensions
 
-**Features:**
-- Direct connection to Salsa data warehouse
-- Pre-built dashboard templates
-- Real-time data refresh
-- Custom metrics and dimensions
+    **Data Available:**
+    - Production metrics
+    - Inventory analytics
+    - Quality trends
+    - Cost analysis
+    - Forecast accuracy
+  </Tab>
+  <Tab title="Power BI">
+    **Integration Type:** Native Connector
 
-**Data Available:**
-- Production metrics
-- Inventory analytics
-- Quality trends
-- Cost analysis
-- Forecast accuracy
+    **Features:**
+    - Power BI Desktop and Service support
+    - Scheduled refresh
+    - Row-level security
+    - Custom visuals
 
-#### Power BI
+    **Install:** Search "Salsa as a Service" in Power BI connectors
+  </Tab>
+  <Tab title="Looker">
+    **Integration Type:** LookML Models
 
-**Integration Type:** Native Connector
+    **Features:**
+    - Pre-built LookML models
+    - Embedded analytics
+    - Custom explores
+    - API integration
 
-**Features:**
-- Power BI Desktop and Service support
-- Scheduled refresh
-- Row-level security
-- Custom visuals
-
-**Install:** Search "Salsa as a Service" in Power BI connectors
-
-#### Looker
-
-**Integration Type:** LookML Models
-
-**Features:**
-- Pre-built LookML models
-- Embedded analytics
-- Custom explores
-- API integration
-
-**Contact:** Enterprise customers receive LookML support
-
-
+    **Contact:** Enterprise customers receive LookML support
+  </Tab>
+</Tabs>
 
 ## Custom Integrations
 
 ### Integration Methods
 
-
-**[REST API](/v2/api-reference)**  
-Traditional REST endpoints for broad compatibility.
-
-**[GraphQL API](/v2/api-reference#graphql)**  
-Flexible queries and real-time subscriptions.
-
-**[Webhooks](/v2/api-reference#webhooks)**  
-Real-time event notifications to your systems.
-
-
+<CardGroup cols={3}>
+  <Card title="REST API" icon="server" href="/v2/api-reference">
+    Traditional REST endpoints for broad compatibility.
+  </Card>
+  <Card title="GraphQL API" icon="diagram-project" href="/v2/api-reference#graphql">
+    Flexible queries and real-time subscriptions.
+  </Card>
+  <Card title="Webhooks" icon="bolt" href="/v2/api-reference#webhooks">
+    Real-time event notifications to your systems.
+  </Card>
+</CardGroup>
 
 ### Integration Development
 
 Build custom integrations with our tools:
 
-
-1. **Review Documentation**
-   Explore our [API Reference](/v2/api-reference) and developer guides.
-
-2. **Get API Credentials**
-   Generate API keys from your dashboard Settings > Developer.
-
-3. **Use SDKs**
-   Leverage our official SDKs for faster development:
-    - JavaScript/Node.js
-    - Python
-    - PHP
-    - Ruby
-    - Go
-    - Java
-    - C#
-    - Swift
-
-4. **Test in Sandbox**
-   Use our sandbox environment for safe testing.
-
-5. **Deploy to Production**
-   Move to production with confidence after thorough testing.
-
-
+<Steps>
+  <Step title="Review Documentation">
+    Explore our [API Reference](/v2/api-reference) and developer guides.
+  </Step>
+  <Step title="Get API Credentials">
+    Generate API keys from your dashboard Settings > Developer.
+  </Step>
+  <Step title="Use SDKs">
+    Leverage our official SDKs for faster development: JavaScript/Node.js, Python, PHP, Ruby, Go, Java, C#, and Swift.
+  </Step>
+  <Step title="Test in Sandbox">
+    Use our sandbox environment for safe testing.
+  </Step>
+  <Step title="Deploy to Production">
+    Move to production with confidence after thorough testing.
+  </Step>
+</Steps>
 
 ## Integration Support
 
-
-**[Documentation](/v2/api-reference)**  
-Comprehensive API docs and integration guides.
-
-**[Developer Portal](https://developers.salsaasaservice.com)**  
-Interactive API explorer and testing tools.
-
-
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="book" href="/v2/api-reference">
+    Comprehensive API docs and integration guides.
+  </Card>
+  <Card title="Developer Portal" icon="laptop-code" href="https://developers.salsaasaservice.com">
+    Interactive API explorer and testing tools.
+  </Card>
+</CardGroup>
 
 ### Support Channels
 
@@ -472,35 +512,36 @@ Interactive API explorer and testing tools.
 - 📚 **Knowledge Base**: Browse integration tutorials
 - 🎥 **Video Guides**: Step-by-step integration walkthroughs
 
-> **Note:**
-**Enterprise Integration Support**: Enterprise customers receive dedicated integration engineers and priority support.
-
+<Note>
+  **Enterprise Integration Support**: Enterprise customers receive dedicated integration engineers and priority support.
+</Note>
 
 ## Request New Integrations
 
 Don't see your system listed? We're constantly adding new integrations.
 
+<Steps>
+  <Step title="Submit Request">
+    Submit an integration request through your dashboard or via email.
+  </Step>
+  <Step title="Vote on Requests">
+    Vote for requested integrations to help us prioritize.
+  </Step>
+  <Step title="Track Progress">
+    Follow the development progress of requested integrations.
+  </Step>
+  <Step title="Beta Testing">
+    Join beta programs to test new integrations early.
+  </Step>
+</Steps>
 
-1. **Submit Request**
-   Submit an integration request through your dashboard or via email.
-
-2. **Vote on Requests**
-   Vote for requested integrations to help us prioritize.
-
-3. **Track Progress**
-   Follow the development progress of requested integrations.
-
-4. **Beta Testing**
-   Join beta programs to test new integrations early.
-
-
-
-> **Note:**
-**Most Requested Integrations (Coming Soon):**
-- DoorDash Drive
-- Uber Eats Manager
-- Grubhub Direct
-- Yelp Guest Manager
-- OpenTable
-- 7shifts scheduling
-- HotSchedules
+<Note>
+  **Most Requested Integrations (Coming Soon):**
+  - DoorDash Drive
+  - Uber Eats Manager
+  - Grubhub Direct
+  - Yelp Guest Manager
+  - OpenTable
+  - 7shifts scheduling
+  - HotSchedules
+</Note>

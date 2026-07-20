@@ -1,0 +1,33 @@
+/* Interactive checklists — click an item to mark it done.
+   Used on: troubleshooting.mdx (Contact Support), getting-started.mdx (Prerequisites) */
+
+.checklist {
+  margin: 1rem 0;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.checklist-checkbox {
+  margin-top: 0.3rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary, #6366f1);
+}
+
+.checklist-label {
+  cursor: pointer;
+  line-height: 1.5;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.checklist-checkbox:checked + .checklist-label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}

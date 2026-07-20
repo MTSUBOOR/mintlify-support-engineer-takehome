@@ -13,17 +13,17 @@ The v2.0 API adds GraphQL support, enhanced webhooks, and new AI forecasting end
 https://api.salsaasaservice.com/v2
 ```
 
-> **Note:**
-**New in v2.0**: GraphQL endpoint at `https://api.salsaasaservice.com/graphql`
-
+<Note>
+  **New in v2.0**: GraphQL endpoint at `https://api.salsaasaservice.com/graphql`
+</Note>
 
 ## Authentication
 
 All API requests require authentication using your API key.
 
-> **Note:**
-**API Key**: Get your API key from the [Developer Settings](https://app.salsaasaservice.com/settings/api) in your dashboard.
-
+<Note>
+  **API Key**: Get your API key from the [Developer Settings](https://app.salsaasaservice.com/settings/api) in your dashboard.
+</Note>
 
 ### Authentication Header
 
@@ -36,7 +36,7 @@ Authorization: Bearer YOUR_API_KEY
 ## Rate Limits
 
 - **Free Plan**: 1,000 requests per hour
-- **Professional Plan**: 10,000 requests per hour  
+- **Professional Plan**: 10,000 requests per hour
 - **Enterprise Plan**: 100,000 requests per hour
 
 Rate limit headers are included in all responses:
@@ -49,280 +49,449 @@ X-RateLimit-Reset: 1640995200
 
 ## Core Endpoints
 
+<CardGroup cols={2}>
+  <Card title="Inventory Management" icon="boxes-stacked" href="#inventory-management">
+    Manage salsa ingredients, track stock levels, and monitor freshness.
+  </Card>
+  <Card title="Recipe Management" icon="clipboard-list" href="#recipe-management">
+    Create, update, and manage salsa recipes and production workflows.
+  </Card>
+  <Card title="Production Tracking" icon="industry" href="#production-tracking">
+    Track salsa production batches, quality metrics, and yield data.
+  </Card>
+  <Card title="Analytics & Reporting" icon="chart-line" href="#analytics-&-reporting">
+    Access detailed analytics and generate custom reports.
+  </Card>
+</CardGroup>
 
-**[Inventory Management](#inventory)**  
-Manage salsa ingredients, track stock levels, and monitor freshness.
+## Inventory Management
 
-**[Recipe Management](#recipes)**  
-Create, update, and manage salsa recipes and production workflows.
+<AccordionGroup>
+  <Accordion title="GET /ingredients — Get All Ingredients">
+    Retrieve a list of all ingredients in your inventory.
 
-**[Production Tracking](#production)**  
-Track salsa production batches, quality metrics, and yield data.
+    <ResponseField name="data" type="array">
+      List of ingredient objects.
+      <Expandable title="ingredient object">
+        <ResponseField name="id" type="string">Unique ingredient identifier</ResponseField>
+        <ResponseField name="name" type="string">Ingredient name</ResponseField>
+        <ResponseField name="category" type="string">Ingredient category</ResponseField>
+        <ResponseField name="current_stock" type="number">Current stock level</ResponseField>
+        <ResponseField name="unit" type="string">Unit of measurement</ResponseField>
+        <ResponseField name="supplier" type="string">Supplier name</ResponseField>
+        <ResponseField name="last_updated" type="string">ISO 8601 timestamp of last update</ResponseField>
+        <ResponseField name="expiry_date" type="string">ISO 8601 expiry date</ResponseField>
+        <ResponseField name="quality_score" type="number">Quality score (0-10)</ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="pagination" type="object">
+      <Expandable title="pagination object">
+        <ResponseField name="page" type="integer">Current page number</ResponseField>
+        <ResponseField name="per_page" type="integer">Results per page</ResponseField>
+        <ResponseField name="total" type="integer">Total number of results</ResponseField>
+      </Expandable>
+    </ResponseField>
 
-**[Analytics & Reporting](#analytics)**  
-Access detailed analytics and generate custom reports.
+    <CodeGroup>
 
+    ```http Request
+    GET /ingredients
+    ```
 
+    ```json Response
+    {
+      "data": [
+        {
+          "id": "ing_123",
+          "name": "Roma Tomatoes",
+          "category": "vegetables",
+          "current_stock": 25.5,
+          "unit": "lbs",
+          "supplier": "Fresh Farms Co.",
+          "last_updated": "2024-01-15T10:30:00Z",
+          "expiry_date": "2024-01-20T00:00:00Z",
+          "quality_score": 8.5
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "per_page": 50,
+        "total": 1
+      }
+    }
+    ```
 
-## Inventory Management 
+    </CodeGroup>
+  </Accordion>
 
-### Get All Ingredients
+  <Accordion title="PUT /ingredients/{ingredient_id}/stock — Update Ingredient Stock">
+    Update the stock level for a specific ingredient.
 
-Retrieve a list of all ingredients in your inventory.
+    <ParamField path="ingredient_id" type="string" required>
+      The ID of the ingredient to update.
+    </ParamField>
+    <ParamField body="quantity" type="number" required>
+      New stock quantity.
+    </ParamField>
+    <ParamField body="unit" type="string" required>
+      Unit of measurement.
+    </ParamField>
+    <ParamField body="notes" type="string">
+      Optional notes about the update.
+    </ParamField>
 
-```http
-GET /ingredients
-```
+    <ResponseField name="id" type="string">Ingredient ID</ResponseField>
+    <ResponseField name="name" type="string">Ingredient name</ResponseField>
+    <ResponseField name="current_stock" type="number">Updated stock level</ResponseField>
+    <ResponseField name="unit" type="string">Unit of measurement</ResponseField>
+    <ResponseField name="updated_at" type="string">ISO 8601 timestamp of the update</ResponseField>
 
-**Response:**
+    <CodeGroup>
 
-```json
-{
-  "data": [
+    ```json Request
+    {
+      "quantity": 30.0,
+      "unit": "lbs",
+      "notes": "New shipment received"
+    }
+    ```
+
+    ```json Response
     {
       "id": "ing_123",
       "name": "Roma Tomatoes",
-      "category": "vegetables",
-      "current_stock": 25.5,
+      "current_stock": 30.0,
       "unit": "lbs",
-      "supplier": "Fresh Farms Co.",
-      "last_updated": "2024-01-15T10:30:00Z",
-      "expiry_date": "2024-01-20T00:00:00Z",
-      "quality_score": 8.5
+      "updated_at": "2024-01-15T11:00:00Z"
     }
-  ],
-  "pagination": {
-    "page": 1,
-    "per_page": 50,
-    "total": 1
-  }
-}
-```
+    ```
 
-### Update Ingredient Stock
+    </CodeGroup>
+  </Accordion>
 
-Update the stock level for a specific ingredient.
+  <Accordion title="POST /ingredients — Add New Ingredient">
+    Add a new ingredient to your inventory.
 
-```http
-PUT /ingredients/{ingredient_id}/stock
-```
+    <ParamField body="name" type="string" required>
+      Ingredient name.
+    </ParamField>
+    <ParamField body="category" type="string" required>
+      Ingredient category.
+    </ParamField>
+    <ParamField body="initial_stock" type="number" required>
+      Starting stock level.
+    </ParamField>
+    <ParamField body="unit" type="string" required>
+      Unit of measurement.
+    </ParamField>
+    <ParamField body="supplier" type="string">
+      Supplier name.
+    </ParamField>
+    <ParamField body="expiry_date" type="string">
+      ISO 8601 expiry date.
+    </ParamField>
 
-**Request Body:**
-
-```json
-{
-  "quantity": 30.0,
-  "unit": "lbs",
-  "notes": "New shipment received"
-}
-```
-
-**Response:**
-
-```json
-{
-  "id": "ing_123",
-  "name": "Roma Tomatoes",
-  "current_stock": 30.0,
-  "unit": "lbs",
-  "updated_at": "2024-01-15T11:00:00Z"
-}
-```
-
-### Add New Ingredient
-
-Add a new ingredient to your inventory.
-
-```http
-POST /ingredients
-```
-
-**Request Body:**
-
-```json
-{
-  "name": "Jalapeño Peppers",
-  "category": "vegetables",
-  "initial_stock": 5.0,
-  "unit": "lbs",
-  "supplier": "Spice Garden",
-  "expiry_date": "2024-01-25T00:00:00Z"
-}
-```
-
-## Recipe Management 
-
-### Get All Recipes
-
-Retrieve all salsa recipes in your account.
-
-```http
-GET /recipes
-```
-
-**Response:**
-
-```json
-{
-  "data": [
+    ```json Request
     {
-      "id": "rec_456",
-      "name": "House Salsa",
-      "description": "Our signature medium-spice salsa",
-      "spice_level": "medium",
-      "batch_size": 5.0,
+      "name": "Jalapeño Peppers",
+      "category": "vegetables",
+      "initial_stock": 5.0,
+      "unit": "lbs",
+      "supplier": "Spice Garden",
+      "expiry_date": "2024-01-25T00:00:00Z"
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Recipe Management
+
+<AccordionGroup>
+  <Accordion title="GET /recipes — Get All Recipes">
+    Retrieve all salsa recipes in your account.
+
+    <ResponseField name="data" type="array">
+      List of recipe objects.
+      <Expandable title="recipe object">
+        <ResponseField name="id" type="string">Unique recipe identifier</ResponseField>
+        <ResponseField name="name" type="string">Recipe name</ResponseField>
+        <ResponseField name="description" type="string">Recipe description</ResponseField>
+        <ResponseField name="spice_level" type="string">Spice level</ResponseField>
+        <ResponseField name="batch_size" type="number">Batch size</ResponseField>
+        <ResponseField name="yield" type="string">Yield unit</ResponseField>
+        <ResponseField name="prep_time" type="integer">Prep time in minutes</ResponseField>
+        <ResponseField name="ingredients" type="array">
+          List of ingredients used in the recipe.
+          <Expandable title="ingredient object">
+            <ResponseField name="ingredient_id" type="string">Ingredient ID</ResponseField>
+            <ResponseField name="name" type="string">Ingredient name</ResponseField>
+            <ResponseField name="quantity" type="number">Quantity used</ResponseField>
+            <ResponseField name="unit" type="string">Unit of measurement</ResponseField>
+          </Expandable>
+        </ResponseField>
+        <ResponseField name="created_at" type="string">ISO 8601 creation timestamp</ResponseField>
+        <ResponseField name="updated_at" type="string">ISO 8601 last-updated timestamp</ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <CodeGroup>
+
+    ```http Request
+    GET /recipes
+    ```
+
+    ```json Response
+    {
+      "data": [
+        {
+          "id": "rec_456",
+          "name": "House Salsa",
+          "description": "Our signature medium-spice salsa",
+          "spice_level": "medium",
+          "batch_size": 5.0,
+          "yield": "gallons",
+          "prep_time": 30,
+          "ingredients": [
+            {
+              "ingredient_id": "ing_123",
+              "name": "Roma Tomatoes",
+              "quantity": 2.0,
+              "unit": "lbs"
+            }
+          ],
+          "created_at": "2024-01-10T09:00:00Z",
+          "updated_at": "2024-01-15T14:30:00Z"
+        }
+      ]
+    }
+    ```
+
+    </CodeGroup>
+  </Accordion>
+
+  <Accordion title="POST /recipes — Create New Recipe">
+    Create a new salsa recipe.
+
+    <ParamField body="name" type="string" required>
+      Recipe name.
+    </ParamField>
+    <ParamField body="description" type="string">
+      Recipe description.
+    </ParamField>
+    <ParamField body="spice_level" type="string" required>
+      Spice level.
+    </ParamField>
+    <ParamField body="batch_size" type="number" required>
+      Batch size.
+    </ParamField>
+    <ParamField body="yield" type="string" required>
+      Yield unit.
+    </ParamField>
+    <ParamField body="prep_time" type="integer">
+      Prep time in minutes.
+    </ParamField>
+    <ParamField body="ingredients" type="array" required>
+      List of ingredients, each with `ingredient_id`, `quantity`, and `unit`.
+    </ParamField>
+
+    ```json Request
+    {
+      "name": "Spicy Chipotle Salsa",
+      "description": "Smoky and spicy chipotle-based salsa",
+      "spice_level": "hot",
+      "batch_size": 3.0,
       "yield": "gallons",
-      "prep_time": 30,
+      "prep_time": 45,
       "ingredients": [
         {
-          "ingredient_id": "ing_123",
-          "name": "Roma Tomatoes",
-          "quantity": 2.0,
+          "ingredient_id": "ing_789",
+          "quantity": 1.5,
           "unit": "lbs"
         }
-      ],
-      "created_at": "2024-01-10T09:00:00Z",
-      "updated_at": "2024-01-15T14:30:00Z"
+      ]
     }
-  ]
-}
-```
+    ```
+  </Accordion>
 
-### Create New Recipe
+  <Accordion title="PUT /recipes/{recipe_id} — Update Recipe">
+    Update an existing recipe.
 
-Create a new salsa recipe.
+    <ParamField path="recipe_id" type="string" required>
+      The ID of the recipe to update.
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
 
-```http
-POST /recipes
-```
+## Production Tracking
 
-**Request Body:**
+<AccordionGroup>
+  <Accordion title="POST /production/batches — Start Production Batch">
+    Begin tracking a new salsa production batch.
 
-```json
-{
-  "name": "Spicy Chipotle Salsa",
-  "description": "Smoky and spicy chipotle-based salsa",
-  "spice_level": "hot",
-  "batch_size": 3.0,
-  "yield": "gallons",
-  "prep_time": 45,
-  "ingredients": [
-    {
-      "ingredient_id": "ing_789",
-      "quantity": 1.5,
-      "unit": "lbs"
-    }
-  ]
-}
-```
+    <ParamField body="recipe_id" type="string" required>
+      Recipe to produce.
+    </ParamField>
+    <ParamField body="batch_number" type="string" required>
+      Unique batch identifier.
+    </ParamField>
+    <ParamField body="planned_quantity" type="number" required>
+      Planned production quantity.
+    </ParamField>
+    <ParamField body="production_date" type="string" required>
+      ISO 8601 production date.
+    </ParamField>
+    <ParamField body="assigned_chef" type="string">
+      Chef assigned to the batch.
+    </ParamField>
 
-### Update Recipe
+    <ResponseField name="id" type="string">Batch ID</ResponseField>
+    <ResponseField name="recipe_id" type="string">Recipe ID</ResponseField>
+    <ResponseField name="batch_number" type="string">Batch number</ResponseField>
+    <ResponseField name="status" type="string">Batch status</ResponseField>
+    <ResponseField name="started_at" type="string">ISO 8601 start timestamp</ResponseField>
+    <ResponseField name="assigned_chef" type="string">Assigned chef</ResponseField>
 
-Update an existing recipe.
+    <CodeGroup>
 
-```http
-PUT /recipes/{recipe_id}
-```
-
-## Production Tracking 
-
-### Start Production Batch
-
-Begin tracking a new salsa production batch.
-
-```http
-POST /production/batches
-```
-
-**Request Body:**
-
-```json
-{
-  "recipe_id": "rec_456",
-  "batch_number": "BATCH-2024-001",
-  "planned_quantity": 5.0,
-  "production_date": "2024-01-15T08:00:00Z",
-  "assigned_chef": "chef_123"
-}
-```
-
-**Response:**
-
-```json
-{
-  "id": "batch_789",
-  "recipe_id": "rec_456",
-  "batch_number": "BATCH-2024-001",
-  "status": "in_progress",
-  "started_at": "2024-01-15T08:00:00Z",
-  "assigned_chef": "chef_123"
-}
-```
-
-### Complete Production Batch
-
-Mark a production batch as completed with quality metrics.
-
-```http
-PUT /production/batches/{batch_id}/complete
-```
-
-**Request Body:**
-
-```json
-{
-  "actual_quantity": 4.8,
-  "quality_score": 9.2,
-  "notes": "Excellent batch, perfect consistency",
-  "completed_at": "2024-01-15T09:30:00Z"
-}
-```
-
-### Get Production History
-
-Retrieve production history with filtering options.
-
-```http
-GET /production/batches?start_date=2024-01-01&end_date=2024-01-31&recipe_id=rec_456
-```
-
-## Analytics & Reporting 
-
-### Get Production Analytics
-
-Retrieve analytics data for salsa production.
-
-```http
-GET /analytics/production?period=30d&recipe_id=rec_456
-```
-
-**Response:**
-
-```json
-{
-  "period": "30d",
-  "total_batches": 45,
-  "total_quantity": 225.0,
-  "average_quality_score": 8.7,
-  "waste_percentage": 2.3,
-  "top_performing_recipes": [
+    ```json Request
     {
       "recipe_id": "rec_456",
-      "name": "House Salsa",
-      "batches": 30,
-      "avg_quality": 9.1
+      "batch_number": "BATCH-2024-001",
+      "planned_quantity": 5.0,
+      "production_date": "2024-01-15T08:00:00Z",
+      "assigned_chef": "chef_123"
     }
-  ]
-}
-```
+    ```
 
-### Get Inventory Analytics
+    ```json Response
+    {
+      "id": "batch_789",
+      "recipe_id": "rec_456",
+      "batch_number": "BATCH-2024-001",
+      "status": "in_progress",
+      "started_at": "2024-01-15T08:00:00Z",
+      "assigned_chef": "chef_123"
+    }
+    ```
 
-Get insights into inventory usage and optimization opportunities.
+    </CodeGroup>
+  </Accordion>
 
-```http
-GET /analytics/inventory?period=7d
-```
+  <Accordion title="PUT /production/batches/{batch_id}/complete — Complete Production Batch">
+    Mark a production batch as completed with quality metrics.
+
+    <ParamField path="batch_id" type="string" required>
+      The ID of the batch to complete.
+    </ParamField>
+    <ParamField body="actual_quantity" type="number" required>
+      Actual quantity produced.
+    </ParamField>
+    <ParamField body="quality_score" type="number" required>
+      Quality score (0-10).
+    </ParamField>
+    <ParamField body="notes" type="string">
+      Optional notes about the batch.
+    </ParamField>
+    <ParamField body="completed_at" type="string" required>
+      ISO 8601 completion timestamp.
+    </ParamField>
+
+    ```json Request
+    {
+      "actual_quantity": 4.8,
+      "quality_score": 9.2,
+      "notes": "Excellent batch, perfect consistency",
+      "completed_at": "2024-01-15T09:30:00Z"
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="GET /production/batches — Get Production History">
+    Retrieve production history with filtering options.
+
+    <ParamField query="start_date" type="string">
+      ISO 8601 start date filter.
+    </ParamField>
+    <ParamField query="end_date" type="string">
+      ISO 8601 end date filter.
+    </ParamField>
+    <ParamField query="recipe_id" type="string">
+      Filter by recipe ID.
+    </ParamField>
+
+    ```http Request
+    GET /production/batches?start_date=2024-01-01&end_date=2024-01-31&recipe_id=rec_456
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Analytics & Reporting
+
+<AccordionGroup>
+  <Accordion title="GET /analytics/production — Get Production Analytics">
+    Retrieve analytics data for salsa production.
+
+    <ParamField query="period" type="string">
+      Time period, e.g. `30d`.
+    </ParamField>
+    <ParamField query="recipe_id" type="string">
+      Filter by recipe ID.
+    </ParamField>
+
+    <ResponseField name="period" type="string">Time period covered</ResponseField>
+    <ResponseField name="total_batches" type="integer">Total number of batches</ResponseField>
+    <ResponseField name="total_quantity" type="number">Total quantity produced</ResponseField>
+    <ResponseField name="average_quality_score" type="number">Average quality score</ResponseField>
+    <ResponseField name="waste_percentage" type="number">Waste percentage</ResponseField>
+    <ResponseField name="top_performing_recipes" type="array">
+      Recipes with the best performance in this period.
+      <Expandable title="recipe performance object">
+        <ResponseField name="recipe_id" type="string">Recipe ID</ResponseField>
+        <ResponseField name="name" type="string">Recipe name</ResponseField>
+        <ResponseField name="batches" type="integer">Number of batches</ResponseField>
+        <ResponseField name="avg_quality" type="number">Average quality score</ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <CodeGroup>
+
+    ```http Request
+    GET /analytics/production?period=30d&recipe_id=rec_456
+    ```
+
+    ```json Response
+    {
+      "period": "30d",
+      "total_batches": 45,
+      "total_quantity": 225.0,
+      "average_quality_score": 8.7,
+      "waste_percentage": 2.3,
+      "top_performing_recipes": [
+        {
+          "recipe_id": "rec_456",
+          "name": "House Salsa",
+          "batches": 30,
+          "avg_quality": 9.1
+        }
+      ]
+    }
+    ```
+
+    </CodeGroup>
+  </Accordion>
+
+  <Accordion title="GET /analytics/inventory — Get Inventory Analytics">
+    Get insights into inventory usage and optimization opportunities.
+
+    <ParamField query="period" type="string">
+      Time period, e.g. `7d`.
+    </ParamField>
+
+    ```http Request
+    GET /analytics/inventory?period=7d
+    ```
+  </Accordion>
+</AccordionGroup>
 
 ## Error Handling
 
@@ -344,39 +513,36 @@ The API uses standard HTTP status codes and returns detailed error information.
 
 ### Common Error Codes
 
+**Client Errors**
 
-#### Client Errors
+<ResponseField name="400 Bad Request">Invalid request data</ResponseField>
+<ResponseField name="401 Unauthorized">Missing or invalid API key</ResponseField>
+<ResponseField name="403 Forbidden">Insufficient permissions</ResponseField>
+<ResponseField name="404 Not Found">Resource not found</ResponseField>
+<ResponseField name="422 Unprocessable Entity">Validation errors</ResponseField>
+<ResponseField name="429 Too Many Requests">Rate limit exceeded</ResponseField>
 
-- `400 Bad Request` - Invalid request data
-    - `401 Unauthorized` - Missing or invalid API key
-    - `403 Forbidden` - Insufficient permissions
-    - `404 Not Found` - Resource not found
-    - `422 Unprocessable Entity` - Validation errors
-    - `429 Too Many Requests` - Rate limit exceeded
+**Server Errors**
 
-#### Server Errors
-
-- `500 Internal Server Error` - Server error
-    - `502 Bad Gateway` - Upstream service error
-    - `503 Service Unavailable` - Service temporarily unavailable
-
-
+<ResponseField name="500 Internal Server Error">Server error</ResponseField>
+<ResponseField name="502 Bad Gateway">Upstream service error</ResponseField>
+<ResponseField name="503 Service Unavailable">Service temporarily unavailable</ResponseField>
 
 ## SDKs and Libraries
 
 We provide official SDKs for popular programming languages:
 
-
-**[JavaScript/Node.js](https://github.com/salsaasaservice/salsa-js)**  
-Official SDK for JavaScript and Node.js applications.
-
-**[Python](https://github.com/salsaasaservice/salsa-python)**  
-Python SDK for data analysis and automation.
-
-**[PHP](https://github.com/salsaasaservice/salsa-php)**  
-PHP SDK for web applications and WordPress plugins.
-
-
+<CardGroup cols={3}>
+  <Card title="JavaScript/Node.js" icon="node-js" href="https://github.com/salsaasaservice/salsa-js">
+    Official SDK for JavaScript and Node.js applications.
+  </Card>
+  <Card title="Python" icon="python" href="https://github.com/salsaasaservice/salsa-python">
+    Python SDK for data analysis and automation.
+  </Card>
+  <Card title="PHP" icon="php" href="https://github.com/salsaasaservice/salsa-php">
+    PHP SDK for web applications and WordPress plugins.
+  </Card>
+</CardGroup>
 
 ## Webhooks
 
@@ -391,13 +557,17 @@ Configure webhooks to receive real-time notifications about important events.
 
 ### Webhook Configuration
 
-```http
-POST /webhooks
-```
+<ParamField body="url" type="string" required>
+  The URL to receive webhook events.
+</ParamField>
+<ParamField body="events" type="array" required>
+  List of event types to subscribe to.
+</ParamField>
+<ParamField body="secret" type="string" required>
+  Secret used to sign webhook payloads.
+</ParamField>
 
-**Request Body:**
-
-```json
+```json Request
 {
   "url": "https://your-app.com/webhooks/salsa",
   "events": ["ingredient.low_stock", "production.batch_completed"],
@@ -414,9 +584,9 @@ Use our sandbox environment for testing your integrations:
 https://api-sandbox.salsaasaservice.com/v1
 ```
 
-> **Warning:**
-**Sandbox Data**: The sandbox environment uses test data and doesn't affect your production account.
-
+<Warning>
+  **Sandbox Data**: The sandbox environment uses test data and doesn't affect your production account.
+</Warning>
 
 ## Support
 
